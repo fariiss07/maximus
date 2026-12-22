@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Boje i fontovi. Tailwind od ovoga sam pravi klase, npr. bg-crna, text-zlatna, font-naslov. */
+@theme {
+  --color-crna: #0a0a0a;
+  --color-ugalj: #161513;
+  --color-linija: #34312b;
+  --color-zlatna: #bd9b5a;
+  --color-zlatna-svijetla: #d6b673;
+  --color-siva: #b8b4ab;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-naslov: var(--font-anton);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* da zaglavlje ne prekrije naslov sekcije */
+  scrollbar-gutter: stable;
+  background: var(--color-crna);
+}
+
+/* Dok je meni otvoren, stranica iza njega se ne skrola. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-zlatna-svijetla);
+  outline-offset: 3px;
+}
+
+@utility naslov {
+  font-family: var(--font-naslov);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.22; /* mjesto za kvačice */
+  text-wrap: balance;
+}
+
+/* Odsječeni uglovi */
+@utility rez {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+/* Meni: početni položaj je van ekrana desno, otvoren je na 0.
+   "allow-discrete" ostavlja meni vidljivim dok se ne odveze nazad. */
+.meni {
+  transform: translateX(100%);
+  transition:
+    transform 0.3s ease-out,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+.meni[open] {
+  transform: translateX(0);
+}
+.meni::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition:
+    background 0.3s,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+.meni[open]::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+@starting-style {
+  .meni[open] {
+    transform: translateX(100%);
+  }
+  .meni[open]::backdrop {
+    background: rgb(0 0 0 / 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .meni,
+  .meni::backdrop {
+    transition: none;
+  }
 }
