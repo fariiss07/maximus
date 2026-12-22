@@ -1,0 +1,60 @@
+// Jedino mjesto za podatke o teretani.
+// Promijeni nešto ovdje i promijenit će se svugdje na stranici.
+
+export const kontakt = {
+  telefon: "033 000 000",
+  telefonLink: "tel:+38733000000", // isti broj u međunarodnom obliku, za pozivanje klikom
+  adresa: "Alipašina bb, Sarajevo",
+  adresaOpis: "kod Zetre",
+};
+
+export const radnoVrijeme = [
+  { dani: "Pon - Sub", sati: "8 - 22" },
+  { dani: "Nedjelja", sati: "8 - 18" },
+  { dani: "Premium, svaki dan", sati: "0 - 24" },
+];
+
+export type Ponuda = {
+  naziv: string;
+  cijena: number; // u KM
+  period?: string;
+  opis: string;
+  istaknuta?: boolean;
+};
+
+export const clanarine: Ponuda[] = [
+  {
+    naziv: "Obična",
+    cijena: 50,
+    period: "mjesečno",
+    opis: "Pristup u redovnom radnom vremenu.",
+  },
+  {
+    naziv: "Premium",
+    cijena: 60,
+    period: "mjesečno",
+    opis: "Pristup 0-24, svaki dan.",
+    istaknuta: true,
+  },
+  {
+    naziv: "8 treninga",
+    cijena: 30,
+    opis: "Iskoristi ih bilo kad u roku od mjesec dana.",
+  },
+];
+
+export const pojedinacniTreninzi: Ponuda[] = [
+  { naziv: "1 trening", cijena: 6, opis: "Dođi i isprobaj teretanu." },
+  { naziv: "2 treninga", cijena: 10, opis: "5 KM po treningu." },
+  { naziv: "3 treninga", cijena: 13, opis: "Najniža cijena po pojedinačnom treningu." },
+];
+
+// Linkovi s # vode na dio početne stranice.
+export const meni = [
+  { naziv: "Početna", href: "/" },
+  { naziv: "O teretani", href: "/#o-teretani" },
+  { naziv: "Upoznaj tim", href: "/tim" },
+  { naziv: "Članarine", href: "/#clanarine" },
+  { naziv: "Proizvodi", href: "/proizvodi" },
+  { naziv: "Kontakt", href: "/#kontakt" },
+];
