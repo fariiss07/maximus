@@ -10,6 +10,11 @@ Tekstovi sekcija su u komponentama u `src/components/pocetna/`. Podaci (cijene, 
 5. "Imaš pitanje?" (`#kontakt`): link na česta pitanja i forma.
 6. Dno: logo, linkovi, radno vrijeme, kontakt, prijava na novosti.
 
+## /o-teretani
+1. Uvod: zajednička komponenta `src/components/ui/UvodStranice.tsx` (koristit će je i druge stranice). "Istraži" skrola na sadržaje.
+2. Sadržaji (`#sadrzaji`): 9 stavki s ikonicama (`src/components/o-teretani/Sadrzaji.tsx`).
+3. "Pridruži nam se danas": dugme na `/clanarine`.
+
 ## /clanarine
 1. "Učlani se": ista komponenta kao na početnoj (`UclaniSe`), s dugmetom "Kako postati član?". Kartice se blago pomjeraju uz skrol (`.lebdi` u `globals.css`).
 2. "Želiš postati član naše teretane?" (`#kako-postati-clan`): četiri koraka.

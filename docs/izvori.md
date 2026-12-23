@@ -6,6 +6,9 @@ Licenca: Pexels (https://www.pexels.com/license/), besplatno korištenje, navođ
 | --- | --- | --- |
 | `public/video/uvod.mp4` | Dishant Babariya | https://www.pexels.com/video/modern-gym-interior-with-fitness-equipment-37536686/ |
 | `src/slike/kardio-zona.jpg` | Adrinil Dennis | https://www.pexels.com/photo/modern-gym-interior-with-row-of-treadmills-39142316/ |
+| `src/slike/teretana-trake.jpg` | nije provjeren | https://www.pexels.com/photo/1954524/ |
+| `src/slike/sipka-s-tegovima.jpg` | nije provjeren | https://www.pexels.com/photo/1552252/ |
 
-Logo i ikone su nacrtani za ovaj projekat. Znakovi društvenih mreža pripadaju njihovim vlasnicima.
+Ikone sadržaja na `/o-teretani`: Material Design Icons (Pictogrammers), licenca Apache 2.0, https://pictogrammers.com/library/mdi/
+Logo i ostale ikone su nacrtani za ovaj projekat. Znakovi društvenih mreža pripadaju njihovim vlasnicima.
 Fontovi Anton i Inter: Google Fonts, SIL Open Font License.

@@ -63,7 +63,7 @@ export const pojedinacniTreninzi: Ponuda[] = [
 // Linkovi s # vode na dio početne stranice.
 export const meni = [
   { naziv: "Početna", href: "/" },
-  { naziv: "O teretani", href: "/#o-teretani" },
+  { naziv: "O teretani", href: "/o-teretani" },
   { naziv: "Upoznaj tim", href: "/tim" },
   { naziv: "Članarine", href: "/clanarine" },
   { naziv: "Proizvodi", href: "/proizvodi" },
