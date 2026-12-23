@@ -6,7 +6,7 @@
 - [ ] **3.** Slanje poruka na email, prijava na novosti, zaboravljena lozinka i potvrda emaila.
 - [ ] **4.** Proizvodi, korpa, narudžbe s plaćanjem pri preuzimanju. Bez kartičnog plaćanja. Popust od 5% za članove s važećom članarinom.
 - [ ] **5.** Admin panel: članovi, generisanje kodova, narudžbe, poruke, uređivanje proizvoda.
-- [ ] **6.** Stranice ~~O teretani~~ (urađeno prije reda, čeka potvrdu), Upoznaj tim, Kontakt, Česta pitanja. Testiranje, README, objava.
+- [ ] **6.** Stranice ~~O teretani~~ (urađeno prije reda, čeka potvrdu), ~~Upoznaj tim~~ (urađeno prije reda, čeka potvrdu), Kontakt, Česta pitanja. Testiranje, README, objava.
 
 ## Otvoreno
 - Produženje članarine novim kodom na postojećem računu. Baza je spremna, forma ne postoji. Prijedlog: uz proširenje profila.
@@ -14,8 +14,10 @@
 
 ## Privremeno, treba zamijeniti
 - Forme (`src/components/ui/Forma.tsx`) ne šalju ništa, samo to jasno kažu. Pravo slanje: faza 3.
-- `/tim`, `/proizvodi` i `/cesta-pitanja` prikazuju "Uskoro" (faze 4 i 6).
+- Na `/tim` su osobe izmišljene, a slike privremene. Podaci su u `src/data/tim.ts`. Tekst o WhatsApp zajednici je prijedlog.
+- Link WhatsApp grupe još nije postavljen (`WHATSAPP_GROUP_URL` u `.env.local`, na Vercelu u postavkama). Do tada premium član vidi "Grupa uskoro".
+- `/proizvodi` i `/cesta-pitanja` prikazuju "Uskoro" (faze 4 i 6).
 - Tekstovi sekcija, video i slike su prijedlog, korisnik ih može zamijeniti.
 - `/o-teretani` navodi žensku zonu, comfort zonu, piće, grupne i lične treninge. Provjeriti da to odgovara ponudi.
-- Autori dvije nove slike u `docs/izvori.md` nisu provjereni.
+- Autori slika na `/o-teretani` i `/tim` u `docs/izvori.md` nisu provjereni.
 - Git autor je `maximus@example.com`. Prije objave na GitHub zamijeniti GitHub noreply adresom.

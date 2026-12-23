@@ -15,6 +15,11 @@ Tekstovi sekcija su u komponentama u `src/components/pocetna/`. Podaci (cijene, 
 2. Sadržaji (`#sadrzaji`): 9 stavki s ikonicama (`src/components/o-teretani/Sadrzaji.tsx`).
 3. "Pridruži nam se danas": dugme na `/clanarine`.
 
+## /tim
+1. Uvod (`UvodStranice`): "Upoznaj nas" skrola na ljude, "Istraži teretanu" vodi na `/o-teretani`.
+2. "Ljudi iza Maximusa" (`#ljudi`): tri kartice, podaci u `src/data/tim.ts`.
+3. "Pridruži se timu": dugme provjerava server (`src/components/tim/WhatsAppDugme.tsx`). Aktivan Premium: link iz `WHATSAPP_GROUP_URL`, ili "Grupa uskoro". Ostali: "Postani premium član".
+
 ## /clanarine
 1. "Učlani se": ista komponenta kao na početnoj (`UclaniSe`), s dugmetom "Kako postati član?". Kartice se blago pomjeraju uz skrol (`.lebdi` u `globals.css`).
 2. "Želiš postati član naše teretane?" (`#kako-postati-clan`): četiri koraka.

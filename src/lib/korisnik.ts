@@ -1,6 +1,6 @@
 import "server-only"; // ovaj fajl nikad ne smije u preglednik
 
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, gt, sql } from "drizzle-orm";
 import { io } from "next/cache";
 import { headers } from "next/headers";
 import { cache } from "react";
@@ -15,6 +15,16 @@ export const dajKorisnika = cache(async () => {
   const sesija = await auth.api.getSession({ headers: zaglavlja });
   return sesija?.user ?? null;
 });
+
+// Ima li član Premium članarinu koja još važi.
+export async function imaPremium(korisnikId: string) {
+  const redovi = await db
+    .select({ id: clanarina.id })
+    .from(clanarina)
+    .where(and(eq(clanarina.korisnikId, korisnikId), eq(clanarina.paket, "premium"), gt(clanarina.istek, sql`now()`)))
+    .limit(1);
+  return redovi.length > 0;
+}
 
 // Članarina s najkasnijim istekom.
 export async function dajClanarinu(korisnikId: string) {

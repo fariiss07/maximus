@@ -1,8 +1,30 @@
 import type { Metadata } from "next";
-import Uskoro from "@/components/ui/Uskoro";
+import Ljudi from "@/components/tim/Ljudi";
+import PridruziSeTimu from "@/components/tim/PridruziSeTimu";
+import UvodStranice from "@/components/ui/UvodStranice";
+import slika from "@/slike/ekipa.jpg";
 
-export const metadata: Metadata = { title: "Upoznaj tim" };
+export const metadata: Metadata = {
+  title: "Upoznaj tim",
+  description: "Upoznaj ljude koji stoje iza teretane Maximus u Sarajevu.",
+};
 
 export default function Tim() {
-  return <Uskoro naslov="Upoznaj tim" opis="Stranica o našim trenerima je u izradi." />;
+  return (
+    <>
+      <UvodStranice
+        slika={slika}
+        naslov="Upoznaj tim"
+        dugme="Upoznaj nas"
+        cilj="ljudi"
+        polozaj="object-[28%] md:object-center"
+        drugo={{ naziv: "Istraži teretanu", href: "/o-teretani" }}
+      >
+        Upoznaj ljude koji stoje iza Maximusa. Naš tim živi za fitnes, posvećen je tvojim ciljevima i uvijek je
+        spreman pomoći.
+      </UvodStranice>
+      <Ljudi />
+      <PridruziSeTimu />
+    </>
+  );
 }
