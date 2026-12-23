@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useRef } from "react";
 import DrustveneIkone from "@/components/ui/DrustveneIkone";
+import PocetnaLink from "@/components/ui/PocetnaLink";
 import { meni } from "@/data/teretana";
+
+const stavkaStil = "naslov block py-3 text-3xl transition-colors hover:text-zlatna";
 
 // <dialog> je ugrađeni HTML prozor: sam rješava tipku Esc i drži tastaturu unutar menija.
 // Animacija ulaska i izlaska je u globals.css (.meni).
@@ -47,13 +50,15 @@ export default function Meni() {
             <ul>
               {meni.map((stavka) => (
                 <li key={stavka.naziv} className="border-b border-linija">
-                  <Link
-                    href={stavka.href}
-                    onClick={zatvori}
-                    className="naslov block py-3 text-3xl transition-colors hover:text-zlatna"
-                  >
-                    {stavka.naziv}
-                  </Link>
+                  {stavka.href === "/" ? (
+                    <PocetnaLink onKlik={zatvori} className={stavkaStil}>
+                      {stavka.naziv}
+                    </PocetnaLink>
+                  ) : (
+                    <Link href={stavka.href} onClick={zatvori} className={stavkaStil}>
+                      {stavka.naziv}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

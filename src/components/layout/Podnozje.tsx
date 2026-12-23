@@ -3,7 +3,10 @@ import Dugme from "@/components/ui/Dugme";
 import Forma from "@/components/ui/Forma";
 import Logo from "@/components/ui/Logo";
 import Polje from "@/components/ui/Polje";
+import PocetnaLink from "@/components/ui/PocetnaLink";
 import { kontakt, meni, radnoVrijeme } from "@/data/teretana";
+
+const linkStil = "inline-block py-1 hover:text-zlatna";
 
 export default function Podnozje() {
   return (
@@ -16,9 +19,13 @@ export default function Podnozje() {
           <ul className="text-siva">
             {meni.map((stavka) => (
               <li key={stavka.naziv}>
-                <Link href={stavka.href} className="inline-block py-1 hover:text-zlatna">
-                  {stavka.naziv}
-                </Link>
+                {stavka.href === "/" ? (
+                  <PocetnaLink className={linkStil}>{stavka.naziv}</PocetnaLink>
+                ) : (
+                  <Link href={stavka.href} className={linkStil}>
+                    {stavka.naziv}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
