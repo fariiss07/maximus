@@ -16,8 +16,8 @@ type Props = {
 export default function UvodStranice({ slika, naslov, dugme, cilj, drugo, citavaNaTelefonu, children }: Props) {
   return (
     <section
-      className={`relative isolate flex min-h-svh items-center justify-center overflow-hidden ${
-        citavaNaTelefonu ? "flex-col justify-start pt-20 md:flex-row md:justify-center md:pt-0" : ""
+      className={`relative isolate flex items-center justify-center overflow-hidden ${
+        citavaNaTelefonu ? "flex-col pt-20 md:min-h-svh md:flex-row md:justify-center md:pt-0" : "min-h-svh"
       }`}
     >
       {/* Slika je samo ukras, zato je alt prazan. "preload" je učitava odmah. */}
@@ -26,7 +26,7 @@ export default function UvodStranice({ slika, naslov, dugme, cilj, drugo, citava
         <div className={`absolute inset-0 bg-crna/70 ${citavaNaTelefonu ? "hidden md:block" : ""}`} />
       </div>
 
-      <div className={`mx-auto max-w-4xl px-5 pb-16 text-center md:px-8 ${citavaNaTelefonu ? "pt-8 md:pt-28" : "pt-28"}`}>
+      <div className={`mx-auto max-w-4xl px-5 text-center md:px-8 ${citavaNaTelefonu ? "pb-8 pt-6 md:pb-16 md:pt-28" : "pb-16 pt-28"}`}>
         <h1 className="naslov text-[clamp(3rem,10vw,7rem)]">{naslov}</h1>
         <p className="mx-auto mb-9 mt-5 max-w-2xl text-lg md:text-xl">{children}</p>
         <div className="flex flex-wrap justify-center gap-4">

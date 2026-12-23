@@ -3,7 +3,7 @@ import { tim } from "@/data/tim";
 
 export default function Ljudi() {
   return (
-    <section id="ljudi" className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-28">
+    <section id="ljudi" className="mx-auto max-w-7xl border-t border-linija px-5 pb-20 pt-10 md:border-t-0 md:px-8 md:pt-20 lg:py-28">
       <h2 className="naslov text-center text-5xl md:text-7xl">Ljudi iza Maximusa</h2>
       <p className="mx-auto mt-5 max-w-xl text-center text-lg text-siva">
         Upoznaj ekipu koju ćeš sretati na treningu i na recepciji.
