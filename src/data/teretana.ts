@@ -14,7 +14,15 @@ export const radnoVrijeme = [
   { dani: "Premium, svaki dan", sati: "0 - 24" },
 ];
 
+// Oznake paketa u bazi. Pojedinačni treninzi nemaju oznaku, jer ne dobijaju kod.
+export const paketi = ["obicna", "premium", "8treninga"] as const;
+export type Paket = (typeof paketi)[number];
+
+export const ikonice = ["muska", "zenska"] as const;
+export type Ikonica = (typeof ikonice)[number];
+
 export type Ponuda = {
+  paket?: Paket;
   naziv: string;
   cijena: number; // u KM
   period?: string;
@@ -24,12 +32,14 @@ export type Ponuda = {
 
 export const clanarine: Ponuda[] = [
   {
+    paket: "obicna",
     naziv: "Obična",
     cijena: 50,
     period: "mjesečno",
     opis: "Pristup u redovnom radnom vremenu.",
   },
   {
+    paket: "premium",
     naziv: "Premium",
     cijena: 60,
     period: "mjesečno",
@@ -37,6 +47,7 @@ export const clanarine: Ponuda[] = [
     istaknuta: true,
   },
   {
+    paket: "8treninga",
     naziv: "8 treninga",
     cijena: 30,
     opis: "Iskoristi ih bilo kad u roku od mjesec dana.",
@@ -54,7 +65,7 @@ export const meni = [
   { naziv: "Početna", href: "/" },
   { naziv: "O teretani", href: "/#o-teretani" },
   { naziv: "Upoznaj tim", href: "/tim" },
-  { naziv: "Članarine", href: "/#clanarine" },
+  { naziv: "Članarine", href: "/clanarine" },
   { naziv: "Proizvodi", href: "/proizvodi" },
   { naziv: "Kontakt", href: "/#kontakt" },
 ];
