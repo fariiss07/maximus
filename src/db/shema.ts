@@ -1,6 +1,7 @@
 // Opis svih tabela u bazi. Nakon izmjene: npm run baza:nova, pa npm run baza:migracija.
 // Uvozi su s ".ts" jer ovaj fajl čitaju i skripte koje se pokreću bez Next.js-a.
 import { bigint, boolean, index, integer, pgEnum, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { kategorije, oblici, type Kategorija } from "../data/proizvodi.ts";
 import { ikonice, paketi } from "../data/teretana.ts";
 
 export const paketEnum = pgEnum("paket", paketi);
@@ -113,6 +114,26 @@ export const clanarina = pgTable(
   },
   (t) => [index("clanarina_korisnik_istek_idx").on(t.korisnikId, t.istek)],
 );
+
+export const kategorijaEnum = pgEnum(
+  "kategorija",
+  kategorije.map((k) => k.id) as [Kategorija, ...Kategorija[]],
+);
+export const oblikEnum = pgEnum("oblik", oblici);
+
+// Katalog proizvoda koji se kupuju u teretani. Upisuje ih scripts/proizvodi.ts.
+export const proizvod = pgTable("proizvod", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  naziv: text("naziv").notNull().unique(),
+  kategorija: kategorijaEnum("kategorija").notNull(),
+  kolicina: text("kolicina").notNull(),
+  opis: text("opis").notNull(),
+  cijena: integer("cijena").notNull(), // u feninzima
+  ocjena: integer("ocjena").notNull(), // u desetinama: 47 = 4,7
+  brojOcjena: integer("broj_ocjena").notNull(),
+  oblik: oblikEnum("oblik").notNull(), // oblik nacrtane slike
+  slika: text("slika"), // putanja prave fotografije u public/, npr. /proizvodi/whey.jpg
+});
 
 export const pokusajAktivacije = pgTable("pokusaj_aktivacije", {
   ip: text("ip").primaryKey(),

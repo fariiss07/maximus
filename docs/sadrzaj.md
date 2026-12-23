@@ -43,3 +43,8 @@ Dugmad "Učlani se" i stavka "Članarine" vode ovdje. "Pogledaj naš plan" na po
 Stavka "Prijava" se vidi samo kad niko nije prijavljen.
 Izlazi zdesna. Zatvara se na X, Esc i klik pored menija. Stavke s vlastitom stranicom koje još ne postoje vode na "Uskoro".
 Društvene ikonice nisu linkovi, jer profili ne postoje.
+
+## /proizvodi
+1. Uvod (`UvodStranice`): "Pogledaj ponudu" skrola na katalog.
+2. Katalog (`#katalog`): filter po kategorijama i kartice (`src/components/proizvodi/`). Samo pregled, kupuje se na recepciji. Cijene za članove vidi `docs/baza.md`.
+3. Napomena da su ocjene primjer.

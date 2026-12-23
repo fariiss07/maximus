@@ -6,8 +6,8 @@
 - [ ] **3.** Slanje poruka na email, prijava na novosti, zaboravljena lozinka i potvrda emaila.
   - Urađeno: pitanja i prijave na novosti šalju se vlasniku preko Resenda (`src/lib/poruke.ts`). Treba `RESEND_API_KEY`.
   - Prijave na novosti se ne spremaju u bazu, stižu samo na email.
-- [ ] **4.** Proizvodi, korpa, narudžbe s plaćanjem pri preuzimanju. Bez kartičnog plaćanja. Popust od 5% za članove s važećom članarinom.
-- [ ] **5.** Admin panel: članovi, generisanje kodova, narudžbe, poruke, uređivanje proizvoda.
+- [x] **4.** Katalog proizvoda na `/proizvodi`, s popustom od 5% za članove s važećom članarinom. Kupuje se samo lično u teretani. Čeka potvrdu korisnika.
+- [ ] **5.** Admin panel: članovi, generisanje kodova, poruke, uređivanje proizvoda.
 - [ ] **6.** Stranice ~~O teretani~~ (urađeno prije reda, čeka potvrdu), ~~Upoznaj tim~~ (urađeno prije reda, čeka potvrdu), ~~Kontakt, Česta pitanja~~ (urađeno prije reda, čeka potvrdu). Testiranje, README, objava.
 
 ## Otvoreno
@@ -18,7 +18,7 @@
 - Bez `RESEND_API_KEY` forme ne šalju ništa i to jasno kažu. Pošiljalac je `onboarding@resend.dev`, što radi samo za email Resend računa. Za druge primaoce treba vlastita domena.
 - Na `/tim` su osobe izmišljene, a slike privremene. Podaci su u `src/data/tim.ts`. Tekst o WhatsApp zajednici je prijedlog.
 - Link WhatsApp grupe još nije postavljen (`WHATSAPP_GROUP_URL` u `.env.local`, na Vercelu u postavkama). Do tada premium član vidi "Grupa uskoro".
-- `/proizvodi` prikazuje "Uskoro" (faza 4).
+- Proizvodi, cijene, opisi i ocjene na `/proizvodi` su demo podaci, a slike su nacrtane (`scripts/proizvodi.ts`).
 - Email `info@maximus.example` je izmišljen. Mapa i upute traže "Alipašina, Sarajevo", pa pokazuju ulicu, ne tačan ulaz.
 - Na `/cesta-pitanja` odgovori o načinu plaćanja i o tome šta ponijeti su prijedlog.
 - Tekstovi sekcija, video i slike su prijedlog, korisnik ih može zamijeniti.

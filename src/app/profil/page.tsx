@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import Ikonica from "@/components/racun/Ikonica";
 import { clanarine } from "@/data/teretana";
+import { POPUST_ZA_CLANOVE } from "@/lib/cijene";
 import { dajClanarinu, dajKorisnika } from "@/lib/korisnik";
 
 export const metadata: Metadata = { title: "Moj profil" };
@@ -36,14 +37,21 @@ async function Podaci() {
   return (
     <div className="rez flex flex-col gap-8 bg-ugalj p-7 sm:flex-row sm:items-start md:p-10">
       <Ikonica vrsta={korisnik.ikonica} className="size-24 shrink-0" />
-      <dl className="grid min-w-0 flex-1 gap-6 sm:grid-cols-2">
+      <div className="min-w-0 flex-1">
+        {clanarina?.vazi && (
+          <p className="rez mb-6 inline-block bg-zlatna px-5 py-2 font-bold text-black">
+            Aktivan član: {POPUST_ZA_CLANOVE}% popusta na proizvode
+          </p>
+        )}
+        <dl className="grid gap-6 sm:grid-cols-2">
         {redovi.map(([naziv, vrijednost]) => (
           <div key={naziv}>
             <dt className="text-sm text-siva">{naziv}</dt>
             <dd className="mt-1 text-xl font-bold wrap-anywhere">{vrijednost}</dd>
           </div>
         ))}
-      </dl>
+        </dl>
+      </div>
     </div>
   );
 }

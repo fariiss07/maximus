@@ -8,6 +8,13 @@
       "when": 1798045480723,
       "tag": "0000_pocetak",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798057656297,
+      "tag": "0001_proizvodi",
+      "breakpoints": true
     }
   ]
 }
