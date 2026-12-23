@@ -10,6 +10,17 @@ Tekstovi sekcija su u komponentama u `src/components/pocetna/`. Podaci (cijene, 
 5. "Imaš pitanje?" (`#kontakt`): link na česta pitanja i forma.
 6. Dno: logo, linkovi, radno vrijeme, kontakt, prijava na novosti.
 
+## /clanarine
+1. "Učlani se": ista komponenta kao na početnoj (`UclaniSe`), s dugmetom "Kako postati član?". Kartice se blago pomjeraju uz skrol (`.lebdi` u `globals.css`).
+2. "Želiš postati član naše teretane?" (`#kako-postati-clan`): četiri koraka.
+3. "Aktiviraj svoj račun" (`#aktivacija`): forma, ili link na profil ako je član već prijavljen.
+
+Dugmad "Učlani se" i stavka "Članarine" vode ovdje. "Pogledaj naš plan" na početnoj skrola do cijena na početnoj.
+
+## Zaglavlje
+"Učlani se" se ne vidi na `/clanarine`. Prijavljen član vidi ikonicu, prvo ime i meni "Moj profil" / "Odjavi se".
+
 ## Meni
+Stavka "Prijava" se vidi samo kad niko nije prijavljen.
 Izlazi zdesna. Zatvara se na X, Esc i klik pored menija. Stavke s vlastitom stranicom koje još ne postoje vode na "Uskoro".
 Društvene ikonice nisu linkovi, jer profili ne postoje.
