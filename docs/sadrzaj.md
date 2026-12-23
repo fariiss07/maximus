@@ -41,7 +41,7 @@ Dugmad "Učlani se" i stavka "Članarine" vode ovdje. "Pogledaj naš plan" na po
 
 ## Meni
 Stavka "Prijava" se vidi samo kad niko nije prijavljen.
-Izlazi zdesna. Zatvara se na X, Esc i klik pored menija. Stavke s vlastitom stranicom koje još ne postoje vode na "Uskoro".
+Izlazi zdesna. Zatvara se na X, Esc i klik pored menija.
 Društvene ikonice nisu linkovi, jer profili ne postoje.
 
 ## /proizvodi
