@@ -10,6 +10,7 @@ import { dajKorisnika } from "@/lib/korisnik";
 export const metadata: Metadata = {
   title: "Članarine",
   description: "Članarine i pojedinačni treninzi u teretani Maximus, te aktivacija online računa.",
+  alternates: { canonical: "/clanarine" },
 };
 
 export default function Clanarine() {

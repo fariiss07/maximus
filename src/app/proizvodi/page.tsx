@@ -12,6 +12,7 @@ import slika from "@/slike/sipka-s-tegovima.jpg";
 export const metadata: Metadata = {
   title: "Proizvodi",
   description: "Suplementi, hrana i oprema koje možeš kupiti na recepciji teretane Maximus u Sarajevu.",
+  alternates: { canonical: "/proizvodi" },
 };
 
 export default function Proizvodi() {

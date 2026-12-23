@@ -4,6 +4,7 @@ import { zahtijevajAdmina } from "@/lib/admin";
 
 export const metadata: Metadata = {
   title: { default: "Admin panel", template: "%s | Admin | Maximus" },
+  description: "Panel za vlasnika teretane.",
   robots: { index: false, follow: false },
 };
 

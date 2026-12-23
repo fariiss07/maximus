@@ -7,6 +7,7 @@ import slika from "@/slike/teretana-trake.jpg";
 export const metadata: Metadata = {
   title: "O teretani",
   description: "Šta te čeka u teretani Maximus u Sarajevu: sprave, slobodni tegovi, kardio, grupni treninzi i ženska zona.",
+  alternates: { canonical: "/o-teretani" },
 };
 
 export default function OTeretani() {

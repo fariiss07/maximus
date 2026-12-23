@@ -66,8 +66,11 @@ export default function Podnozje() {
           </Forma>
         </div>
       </div>
-      <p className="border-t border-linija px-5 py-6 text-center text-sm text-siva">
-        Maximus je izmišljena teretana, napravljena kao portfolio projekat.
+      <p className="border-t border-linija px-5 py-6 text-center text-xs text-siva">
+        Demo projekat. Teretana Maximus je izmišljena.{" "}
+        <Link href="/privatnost" className="whitespace-nowrap underline underline-offset-4 hover:text-zlatna">
+          Privatnost
+        </Link>
       </p>
     </footer>
   );

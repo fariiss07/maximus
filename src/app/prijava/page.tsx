@@ -5,7 +5,11 @@ import { Suspense } from "react";
 import PrijavaForma from "@/components/racun/PrijavaForma";
 import { dajKorisnika } from "@/lib/korisnik";
 
-export const metadata: Metadata = { title: "Prijava" };
+export const metadata: Metadata = {
+  title: "Prijava",
+  description: "Prijava na članski račun teretane Maximus.",
+  alternates: { canonical: "/prijava" },
+};
 
 export default function Prijava() {
   return (

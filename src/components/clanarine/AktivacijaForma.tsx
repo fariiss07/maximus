@@ -1,5 +1,6 @@
 "use client"; // prikazuje greške bez ponovnog učitavanja stranice
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import Ikonica from "@/components/racun/Ikonica";
 import Dugme from "@/components/ui/Dugme";
@@ -82,6 +83,13 @@ export default function AktivacijaForma() {
           <Greska>{poruka}</Greska>
         </div>
         <Dugme ceka={ceka}>{ceka ? "Aktiviranje..." : "Aktiviraj račun"}</Dugme>
+        <p className="mt-4 text-sm text-siva">
+          Kako koristimo tvoje podatke, piše na stranici{" "}
+          <Link href="/privatnost" className="text-zlatna underline underline-offset-4 hover:text-white">
+            Privatnost
+          </Link>
+          .
+        </p>
       </div>
     </form>
   );

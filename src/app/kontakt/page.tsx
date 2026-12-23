@@ -8,6 +8,7 @@ import slika from "@/slike/bucice.jpg";
 export const metadata: Metadata = {
   title: "Kontakt",
   description: "Radno vrijeme, telefon, adresa i mapa teretane Maximus u Sarajevu.",
+  alternates: { canonical: "/kontakt" },
 };
 
 export default function Kontakt() {

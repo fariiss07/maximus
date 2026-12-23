@@ -10,6 +10,8 @@
 - [x] **5.** Admin panel na `/admin`: pregled, članovi i produženje, kodovi, proizvodi, poruke. Vidi `docs/baza.md`. Čeka potvrdu korisnika.
   - Poruke iz kontakt forme se sada čuvaju u bazi, a email je samo obavijest.
 - [ ] **6.** Stranice ~~O teretani~~ (urađeno prije reda, čeka potvrdu), ~~Upoznaj tim~~ (urađeno prije reda, čeka potvrdu), ~~Kontakt, Česta pitanja~~ (urađeno prije reda, čeka potvrdu). Testiranje, README, objava.
+  - Priprema za objavu urađena 23.12.2026: provjera sigurnosti, `/privatnost`, SEO (sitemap, robots, slika za dijeljenje), README. Slijedi GitHub i Vercel.
+  - Na Vercelu: `vercel.json` drži funkcije u `fra1`, blizu baze. Adresa stranice se čita iz `BETTER_AUTH_URL`.
 
 ## Otvoreno
 - Produženje članarine novim kodom na postojećem računu (sam član). Baza je spremna, forma ne postoji. Admin može produžiti u panelu.

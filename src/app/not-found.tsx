@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Dugme from "@/components/ui/Dugme";
+
+export const metadata: Metadata = { title: "Stranica ne postoji", description: "Ova adresa ne postoji na stranici Maximus." };
 
 export default function NePostoji() {
   return (

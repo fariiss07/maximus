@@ -42,6 +42,10 @@ Prijavljenog korisnika na serveru daje `dajKorisnika()` iz `src/lib/korisnik.ts`
 - Email jednak `CONTACT_EMAIL` u panelu se prikazuje kao "(privatni email)".
 - Uloga se oduzima samo direktno u bazi.
 
+## Brisanje podataka na zahtjev
+Stranica `/privatnost` obećava brisanje. U panelu toga nema, pa se radi u Neonu (SQL Editor), nakon provjere da zahtjev stvarno dolazi od vlasnika emaila:
+`delete from "user" where email = '...';` (briše i lozinku, sesije i članarine) i `delete from poruka where email = '...';`
+
 ## Popust od 5%
 Procenat, računanje (zaokruženo na najbliži fening) i format cijene su u `src/lib/cijene.ts`. Uslov je `dajClanarinu(korisnikId).vazi`, bilo koji paket, i provjerava se na serveru.
 

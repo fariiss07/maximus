@@ -7,6 +7,7 @@ import slika from "@/slike/ekipa.jpg";
 export const metadata: Metadata = {
   title: "Upoznaj tim",
   description: "Upoznaj ljude koji stoje iza teretane Maximus u Sarajevu.",
+  alternates: { canonical: "/tim" },
 };
 
 export default function Tim() {

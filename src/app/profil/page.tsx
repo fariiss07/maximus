@@ -7,7 +7,11 @@ import { POPUST_ZA_CLANOVE } from "@/lib/cijene";
 import { datum } from "@/lib/datum";
 import { dajClanarinu, dajKorisnika } from "@/lib/korisnik";
 
-export const metadata: Metadata = { title: "Moj profil" };
+export const metadata: Metadata = {
+  title: "Moj profil",
+  description: "Tvoj članski račun i članarina.",
+  robots: { index: false, follow: false },
+};
 
 export default function Profil() {
   return (

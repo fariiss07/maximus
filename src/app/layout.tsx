@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
 import Zaglavlje from "@/components/layout/Zaglavlje";
 import Podnozje from "@/components/layout/Podnozje";
+import { adresaStranice } from "@/lib/adresa";
 import "./globals.css";
 
 // latin-ext sadrži č, ć, š, ž i đ
@@ -9,6 +10,9 @@ const anton = Anton({ weight: "400", variable: "--font-anton", subsets: ["latin"
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(adresaStranice),
+  openGraph: { type: "website", siteName: "Maximus", locale: "bs_BA" },
+  twitter: { card: "summary_large_image" },
   title: { default: "Maximus | Teretana Sarajevo", template: "%s | Maximus" },
   description: "Teretana Maximus u Sarajevu, kod Zetre. Pogledaj članarine i pojedinačne treninge.",
 };

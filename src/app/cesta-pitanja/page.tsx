@@ -6,6 +6,7 @@ import slika from "@/slike/kardio-zona.jpg";
 export const metadata: Metadata = {
   title: "Česta pitanja",
   description: "Odgovori o članarinama, aktivacijskom kodu, cijenama i radnom vremenu teretane Maximus.",
+  alternates: { canonical: "/cesta-pitanja" },
 };
 
 export default function CestaPitanja() {
