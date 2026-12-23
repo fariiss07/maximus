@@ -9,6 +9,18 @@
   --color-zlatna-svijetla: #d6b673;
   --color-siva: #b8b4ab;
   --color-greska: #ff8a7a;
+  /* za svijetle sekcije */
+  --color-bez: #e9e0cd;
+  --color-tekst-svijetli: #4d483e;
+  --color-zlatna-tamna: #6b5220;
+  --color-greska-tamna: #a3231a;
+}
+
+/* "svijetlo:klasa" vrijedi samo unutar sekcije s klasom "svijetla". */
+@custom-variant svijetlo (&:where(.svijetla *));
+
+.svijetla :focus-visible {
+  outline-color: var(--color-crna);
 }
 
 @theme inline {

@@ -1,7 +1,7 @@
 import Uvod from "@/components/pocetna/Uvod";
 import TrenirajSNama from "@/components/pocetna/TrenirajSNama";
 import UclaniSe from "@/components/pocetna/UclaniSe";
-import Pitanje from "@/components/pocetna/Pitanje";
+import Pitanje from "@/components/ui/Pitanje";
 
 export default function Pocetna() {
   return (
@@ -9,7 +9,7 @@ export default function Pocetna() {
       <Uvod />
       <TrenirajSNama />
       <UclaniSe />
-      <Pitanje />
+      <Pitanje id="kontakt" />
     </>
   );
 }

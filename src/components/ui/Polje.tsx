@@ -20,8 +20,8 @@ export default function Polje(props: Props) {
     placeholder: primjer,
     "aria-invalid": greska ? true : undefined,
     "aria-describedby": greska ? `greska-${ime}` : undefined,
-    className: `mt-2 block w-full border bg-crna px-4 py-3 text-base text-white placeholder:text-siva/60 focus:border-zlatna ${
-      greska ? "border-greska" : "border-[#6f695d]"
+    className: `mt-2 block w-full border bg-crna px-4 py-3 text-base text-white placeholder:text-siva/60 focus:border-zlatna svijetlo:bg-white svijetlo:text-crna svijetlo:focus:border-crna ${
+      greska ? "border-greska svijetlo:border-greska-tamna" : "border-[#6f695d]"
     }`,
   };
 
@@ -29,7 +29,7 @@ export default function Polje(props: Props) {
     <div>
       <label className="block text-sm font-semibold">
         {naziv}
-        {!obavezno && <span className="font-normal text-siva"> (nije obavezno)</span>}
+        {!obavezno && <span className="font-normal text-siva svijetlo:text-tekst-svijetli"> (nije obavezno)</span>}
         {viseRedova ? (
           <textarea rows={5} {...zajednicko} />
         ) : (
@@ -44,7 +44,7 @@ export default function Polje(props: Props) {
 export function Greska({ id, children }: { id?: string; children?: React.ReactNode }) {
   if (!children) return null;
   return (
-    <p id={id} className="mt-2 text-sm text-greska">
+    <p id={id} className="mt-2 text-sm text-greska svijetlo:text-greska-tamna">
       {children}
     </p>
   );

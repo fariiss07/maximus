@@ -1,8 +1,20 @@
 import type { Metadata } from "next";
-import Uskoro from "@/components/ui/Uskoro";
+import Pitanja from "@/components/cesta-pitanja/Pitanja";
+import UvodStranice from "@/components/ui/UvodStranice";
+import slika from "@/slike/kardio-zona.jpg";
 
-export const metadata: Metadata = { title: "Česta pitanja" };
+export const metadata: Metadata = {
+  title: "Česta pitanja",
+  description: "Odgovori o članarinama, aktivacijskom kodu, cijenama i radnom vremenu teretane Maximus.",
+};
 
 export default function CestaPitanja() {
-  return <Uskoro naslov="Česta pitanja" opis="Odgovori na česta pitanja su u izradi. Do tada nas slobodno nazovi." />;
+  return (
+    <>
+      <UvodStranice slika={slika} naslov="Česta pitanja" dugme="Pogledaj pitanja" cilj="pitanja">
+        Na jednom mjestu su odgovori o članarinama, kodovima, radnom vremenu i prvom treningu.
+      </UvodStranice>
+      <Pitanja />
+    </>
+  );
 }

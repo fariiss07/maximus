@@ -6,10 +6,12 @@ export const kontakt = {
   telefonLink: "tel:+38733000000", // isti broj u međunarodnom obliku, za pozivanje klikom
   adresa: "Alipašina bb, Sarajevo",
   adresaOpis: "kod Zetre",
+  email: "info@maximus.example", // izmišljena adresa za prikaz na stranici
 };
 
 export const radnoVrijeme = [
-  { dani: "Pon - Sub", sati: "8 - 22" },
+  { dani: "Pon - Pet", sati: "8 - 22" },
+  { dani: "Subota", sati: "8 - 22" },
   { dani: "Nedjelja", sati: "8 - 18" },
   { dani: "Premium, svaki dan", sati: "0 - 24" },
 ];
@@ -67,5 +69,5 @@ export const meni = [
   { naziv: "Upoznaj tim", href: "/tim" },
   { naziv: "Članarine", href: "/clanarine" },
   { naziv: "Proizvodi", href: "/proizvodi" },
-  { naziv: "Kontakt", href: "/#kontakt" },
+  { naziv: "Kontakt", href: "/kontakt" },
 ];

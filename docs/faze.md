@@ -6,7 +6,7 @@
 - [ ] **3.** Slanje poruka na email, prijava na novosti, zaboravljena lozinka i potvrda emaila.
 - [ ] **4.** Proizvodi, korpa, narudžbe s plaćanjem pri preuzimanju. Bez kartičnog plaćanja. Popust od 5% za članove s važećom članarinom.
 - [ ] **5.** Admin panel: članovi, generisanje kodova, narudžbe, poruke, uređivanje proizvoda.
-- [ ] **6.** Stranice ~~O teretani~~ (urađeno prije reda, čeka potvrdu), ~~Upoznaj tim~~ (urađeno prije reda, čeka potvrdu), Kontakt, Česta pitanja. Testiranje, README, objava.
+- [ ] **6.** Stranice ~~O teretani~~ (urađeno prije reda, čeka potvrdu), ~~Upoznaj tim~~ (urađeno prije reda, čeka potvrdu), ~~Kontakt, Česta pitanja~~ (urađeno prije reda, čeka potvrdu). Testiranje, README, objava.
 
 ## Otvoreno
 - Produženje članarine novim kodom na postojećem računu. Baza je spremna, forma ne postoji. Prijedlog: uz proširenje profila.
@@ -16,7 +16,9 @@
 - Forme (`src/components/ui/Forma.tsx`) ne šalju ništa, samo to jasno kažu. Pravo slanje: faza 3.
 - Na `/tim` su osobe izmišljene, a slike privremene. Podaci su u `src/data/tim.ts`. Tekst o WhatsApp zajednici je prijedlog.
 - Link WhatsApp grupe još nije postavljen (`WHATSAPP_GROUP_URL` u `.env.local`, na Vercelu u postavkama). Do tada premium član vidi "Grupa uskoro".
-- `/proizvodi` i `/cesta-pitanja` prikazuju "Uskoro" (faze 4 i 6).
+- `/proizvodi` prikazuje "Uskoro" (faza 4).
+- Email `info@maximus.example` je izmišljen. Mapa i upute traže "Alipašina, Sarajevo", pa pokazuju ulicu, ne tačan ulaz.
+- Na `/cesta-pitanja` odgovori o načinu plaćanja i o tome šta ponijeti su prijedlog.
 - Tekstovi sekcija, video i slike su prijedlog, korisnik ih može zamijeniti.
 - `/o-teretani` navodi žensku zonu, comfort zonu, piće, grupne i lične treninge. Provjeriti da to odgovara ponudi.
 - Autori slika na `/o-teretani` i `/tim` u `docs/izvori.md` nisu provjereni.

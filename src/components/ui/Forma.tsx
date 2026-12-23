@@ -16,7 +16,7 @@ export default function Forma({ children, className }: { children: React.ReactNo
       }}
     >
       {children}
-      <p role="status" className="text-sm text-zlatna-svijetla empty:hidden">
+      <p role="status" className="text-sm text-zlatna-svijetla empty:hidden svijetlo:font-semibold svijetlo:text-zlatna-tamna">
         {poslano && "Slanje još nije uključeno, pa podaci nisu poslani."}
       </p>
     </form>

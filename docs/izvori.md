@@ -13,6 +13,8 @@ Licenca: Pexels (https://www.pexels.com/license/), besplatno korištenje, navođ
 | `src/slike/tim/neila.jpg` | nije provjeren | https://www.pexels.com/photo/1181686/ |
 | `src/slike/tim/nedim.jpg` | nije provjeren | https://www.pexels.com/photo/6550839/ |
 | `src/slike/tim/emrah.jpg` | nije provjeren | https://www.pexels.com/photo/20344562/ |
+| `src/slike/bucice.jpg` | nije provjeren | https://www.pexels.com/photo/4164766/ |
+| `src/slike/trening-bucicom.jpg` | nije provjeren | https://www.pexels.com/photo/3838389/ |
 
 Slike su smanjene, a portreti izrezani na omjer 4:5.
 

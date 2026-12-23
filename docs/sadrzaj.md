@@ -7,7 +7,7 @@ Tekstovi sekcija su u komponentama u `src/components/pocetna/`. Podaci (cijene, 
 2. Uvod: video preko cijelog ekrana, "IZGRADI SVOJU SNAGU".
 3. "Dođi, treniraj s nama" (`#o-teretani`): tekst, dugme na članarine, slika.
 4. "Učlani se" (`#clanarine`): tabovi Članarine i Pojedinačni treninzi. Premium je istaknut.
-5. "Imaš pitanje?" (`#kontakt`): link na česta pitanja i forma.
+5. "Imaš pitanje?" (`#kontakt`): link na česta pitanja i forma (`src/components/ui/Pitanje.tsx`, ista i na `/kontakt`).
 6. Dno: logo, linkovi, radno vrijeme, kontakt, prijava na novosti.
 
 ## /o-teretani
@@ -19,6 +19,15 @@ Tekstovi sekcija su u komponentama u `src/components/pocetna/`. Podaci (cijene, 
 1. Uvod (`UvodStranice`): "Upoznaj nas" skrola na ljude, "Istraži teretanu" vodi na `/o-teretani`.
 2. "Ljudi iza Maximusa" (`#ljudi`): tri kartice, podaci u `src/data/tim.ts`.
 3. "Pridruži se timu": dugme provjerava server (`src/components/tim/WhatsAppDugme.tsx`). Aktivan Premium: link iz `WHATSAPP_GROUP_URL`, ili "Grupa uskoro". Ostali: "Postani premium član".
+
+## /kontakt
+1. Uvod, "Kontakt podaci" skrola na podatke.
+2. Radno vrijeme i slika.
+3. Kontakt (`#podaci`): email, telefon, adresa, "Prikaži put" (novi tab) i Google mapa bez ključa.
+4. "Imaš pitanje?" (`#pitanje`) na bež pozadini.
+
+## /cesta-pitanja
+Uvod, 8 pitanja (`src/components/cesta-pitanja/Pitanja.tsx`) i "Pošalji nam pitanje" na `/kontakt#pitanje`.
 
 ## /clanarine
 1. "Učlani se": ista komponenta kao na početnoj (`UclaniSe`), s dugmetom "Kako postati član?". Kartice se blago pomjeraju uz skrol (`.lebdi` u `globals.css`).
