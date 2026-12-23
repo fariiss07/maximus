@@ -6,7 +6,8 @@ import { ikonice, paketi } from "../data/teretana.ts";
 
 export const paketEnum = pgEnum("paket", paketi);
 export const ikonicaEnum = pgEnum("ikonica", ikonice);
-export const statusKodaEnum = pgEnum("status_koda", ["slobodan", "iskoristen"]);
+export const statusKodaEnum = pgEnum("status_koda", ["slobodan", "iskoristen", "ponisten"]);
+export const ulogaEnum = pgEnum("uloga", ["clan", "admin"]);
 
 const vrijeme = (naziv: string) => timestamp(naziv, { withTimezone: true });
 
@@ -21,6 +22,7 @@ export const user = pgTable("user", {
   createdAt: vrijeme("created_at").notNull().defaultNow(),
   updatedAt: vrijeme("updated_at").notNull().defaultNow(),
   ikonica: ikonicaEnum("ikonica").notNull(), // naše dodatno polje
+  uloga: ulogaEnum("uloga").notNull().default("clan"), // naše polje, mijenja ga samo npm run admin
 });
 
 export const session = pgTable(
@@ -107,8 +109,7 @@ export const clanarina = pgTable(
     paket: paketEnum("paket").notNull(),
     pocetak: vrijeme("pocetak").notNull(),
     istek: vrijeme("istek").notNull(),
-    kodId: integer("kod_id")
-      .notNull()
+    kodId: integer("kod_id") // prazno kad članarinu produži admin
       .unique() // jedan kod daje najviše jednu članarinu
       .references(() => aktivacijskiKod.id),
   },
@@ -121,7 +122,7 @@ export const kategorijaEnum = pgEnum(
 );
 export const oblikEnum = pgEnum("oblik", oblici);
 
-// Katalog proizvoda koji se kupuju u teretani. Upisuje ih scripts/proizvodi.ts.
+// Katalog proizvoda koji se kupuju u teretani. Uređuju se u admin panelu.
 export const proizvod = pgTable("proizvod", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   naziv: text("naziv").notNull().unique(),
@@ -133,10 +134,22 @@ export const proizvod = pgTable("proizvod", {
   brojOcjena: integer("broj_ocjena").notNull(),
   oblik: oblikEnum("oblik").notNull(), // oblik nacrtane slike
   slika: text("slika"), // putanja prave fotografije u public/, npr. /proizvodi/whey.jpg
+  sakriven: boolean("sakriven").notNull().default(false), // sakriven se ne vidi u katalogu
 });
 
 export const pokusajAktivacije = pgTable("pokusaj_aktivacije", {
   ip: text("ip").primaryKey(),
   broj: integer("broj").notNull(),
   prvi: vrijeme("prvi").notNull().defaultNow(),
+});
+
+// Poruke iz kontakt forme.
+export const poruka = pgTable("poruka", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  ime: text("ime").notNull(),
+  email: text("email").notNull(),
+  telefon: text("telefon"),
+  tekst: text("tekst").notNull(),
+  kreirana: vrijeme("kreirana").notNull().defaultNow(),
+  procitana: boolean("procitana").notNull().default(false),
 });

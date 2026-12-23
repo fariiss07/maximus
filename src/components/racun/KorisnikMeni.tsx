@@ -10,7 +10,7 @@ import Ikonica from "./Ikonica";
 const stavka = "block w-full cursor-pointer px-5 py-3 text-left font-semibold hover:bg-crna hover:text-zlatna";
 
 // Ikonica i ime u zaglavlju. "popover" je ugrađeni HTML meni: sam se zatvara na Esc i klik pored.
-export default function KorisnikMeni({ ime, ikonica }: { ime: string; ikonica: Vrsta }) {
+export default function KorisnikMeni({ ime, ikonica, admin }: { ime: string; ikonica: Vrsta; admin: boolean }) {
   const meni = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
@@ -43,6 +43,12 @@ export default function KorisnikMeni({ ime, ikonica }: { ime: string; ikonica: V
         <Link href="/profil" onClick={() => meni.current?.hidePopover()} className={stavka}>
           Moj profil
         </Link>
+        {/* Samo prečica. Pristup stranicama provjerava server (src/lib/admin.ts). */}
+        {admin && (
+          <Link href="/admin" onClick={() => meni.current?.hidePopover()} className={stavka}>
+            Admin panel
+          </Link>
+        )}
         <button type="button" onClick={odjaviSe} className={stavka}>
           Odjavi se
         </button>

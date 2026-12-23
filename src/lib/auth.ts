@@ -21,7 +21,11 @@ export const auth = betterAuth({
     maxPasswordLength: LOZINKA_NAJVISE,
   },
   user: {
-    additionalFields: { ikonica: { type: [...ikonice], required: true } },
+    additionalFields: {
+      ikonica: { type: [...ikonice], required: true },
+      // "input: false": ulogu ne može poslati niko preko /api/auth, mijenja je samo npm run admin.
+      uloga: { type: ["clan", "admin"], required: false, defaultValue: "clan", input: false },
+    },
   },
   rateLimit: {
     enabled: true,

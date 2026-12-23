@@ -15,6 +15,13 @@
       "when": 1798057656297,
       "tag": "0001_proizvodi",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798059901752,
+      "tag": "0002_sweet_wind_dancer",
+      "breakpoints": true
     }
   ]
 }

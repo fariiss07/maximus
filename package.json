@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "kodovi": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/kodovi.ts",
+    "admin": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/admin.ts",
     "kodovi:slobodni": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/kodovi.ts slobodni",
     "proizvodi": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/proizvodi.ts",
     "baza:nova": "drizzle-kit generate",

@@ -37,7 +37,7 @@ export default function Zaglavlje() {
 async function Korisnik() {
   const korisnik = await dajKorisnika();
   if (!korisnik) return null;
-  return <KorisnikMeni ime={korisnik.name.split(" ")[0]} ikonica={korisnik.ikonica} />;
+  return <KorisnikMeni ime={korisnik.name.split(" ")[0]} ikonica={korisnik.ikonica} admin={korisnik.uloga === "admin"} />;
 }
 
 async function PrijavaStavka() {

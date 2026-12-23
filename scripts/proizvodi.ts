@@ -1,5 +1,6 @@
-// npm run proizvodi   upiše proizvode u bazu. Ponovno pokretanje ih osvježi, bez duplikata.
-import { getTableColumns, sql } from "drizzle-orm";
+// npm run proizvodi   upiše početne proizvode u praznu tabelu.
+// Ako proizvodi već postoje, uređuju se u admin panelu, a skripta samo upiše fotografije.
+import { eq } from "drizzle-orm";
 import type { Kategorija, Oblik } from "../src/data/proizvodi.ts";
 import { bazen, db } from "../src/db/index.ts";
 import { proizvod } from "../src/db/shema.ts";
@@ -55,11 +56,19 @@ const redovi = Object.entries(ponuda).flatMap(([kategorija, lista]) =>
 
 try {
   if (!process.env.DATABASE_URL) throw new Error("U .env.local nedostaje DATABASE_URL.");
-  // Isti naziv: osvježi postojeći red svim poljima iz skripte.
-  const polja = Object.entries(getTableColumns(proizvod)).filter(([kljuc]) => kljuc !== "id" && kljuc !== "naziv");
-  const set = Object.fromEntries(polja.map(([kljuc, k]) => [kljuc, sql.raw(`excluded."${k.name}"`)]));
-  await db.insert(proizvod).values(redovi).onConflictDoUpdate({ target: proizvod.naziv, set });
-  console.log(`Upisano proizvoda: ${redovi.length}. Ukupno u bazi: ${await db.$count(proizvod)}.`);
+  if ((await db.$count(proizvod)) === 0) {
+    await db.insert(proizvod).values(redovi);
+    console.log(`Upisano proizvoda: ${redovi.length}.`);
+  } else {
+    // Cijene, opise i sakrivene proizvode ne diramo.
+    let slika = 0;
+    for (const red of redovi) {
+      if (!red.slika) continue;
+      await db.update(proizvod).set({ slika: red.slika }).where(eq(proizvod.naziv, red.naziv));
+      slika++;
+    }
+    console.log(`Proizvodi već postoje, uređuju se u admin panelu. Upisano fotografija: ${slika}.`);
+  }
 } catch (greska) {
   const { message, cause } = greska as Error;
   console.error(cause instanceof Error ? cause.message : message);

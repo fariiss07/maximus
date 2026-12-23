@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import Ikonica from "@/components/racun/Ikonica";
 import { clanarine } from "@/data/teretana";
 import { POPUST_ZA_CLANOVE } from "@/lib/cijene";
+import { datum } from "@/lib/datum";
 import { dajClanarinu, dajKorisnika } from "@/lib/korisnik";
 
 export const metadata: Metadata = { title: "Moj profil" };
@@ -18,9 +19,6 @@ export default function Profil() {
     </section>
   );
 }
-
-const datum = (d: Date) =>
-  d.toLocaleDateString("bs-BA", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Sarajevo" });
 
 async function Podaci() {
   const korisnik = await dajKorisnika();

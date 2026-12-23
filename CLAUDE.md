@@ -17,7 +17,7 @@ Next.js (App Router), TypeScript, Tailwind CSS 4. PostgreSQL (Neon) uz Drizzle, 
 - Git autor u ovom repozitoriju ima svoj lokalni email. Ne vraćaj ga na globalni.
 - Lozinke, ključevi i aktivacijski kodovi nikad u kod ni u git.
 - Cijene članarina i treninga, radno vrijeme, kontakt i meni su samo u `src/data/teretana.ts`. Ne prepisuj ih drugdje.
-- Proizvodi i njihove cijene su u bazi (upisuje ih `scripts/proizvodi.ts`). Samo katalog: bez korpe, narudžbi i plaćanja.
+- Proizvodi i njihove cijene su u bazi i uređuju se u admin panelu. Samo katalog: bez korpe, narudžbi i plaćanja.
 - Ne izmišljaj recenzije, brojeve članova ni nagrade (izuzetak: demo ocjene proizvoda, označene na stranici). Privremeni sadržaj jasno prijavi korisniku.
 - Slike i video samo s besplatnom licencom, izvor upiši u `docs/izvori.md`.
 - Redovni commitovi s jasnim porukama.

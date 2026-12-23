@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { asc } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { Suspense } from "react";
 import Katalog from "@/components/proizvodi/Katalog";
 import UvodStranice from "@/components/ui/UvodStranice";
@@ -36,6 +36,6 @@ export default function Proizvodi() {
 async function Ponuda() {
   const korisnik = await dajKorisnika();
   const clanarina = korisnik ? await dajClanarinu(korisnik.id) : undefined;
-  const proizvodi = await db.select().from(proizvod).orderBy(asc(proizvod.id));
+  const proizvodi = await db.select().from(proizvod).where(eq(proizvod.sakriven, false)).orderBy(asc(proizvod.id));
   return <Katalog proizvodi={proizvodi} clan={clanarina?.vazi ?? false} />;
 }

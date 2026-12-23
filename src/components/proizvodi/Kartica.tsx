@@ -27,6 +27,8 @@ export default function Kartica({ proizvod, clan }: { proizvod: Proizvod; clan: 
         <p className="mt-2 text-sm leading-relaxed text-siva">{opis}</p>
 
         <div className="mt-auto pt-4">
+          {/* Proizvod dodan u panelu nema ocjena, pa se zvjezdice ne prikazuju. */}
+          {brojOcjena > 0 && (
           <p className="flex flex-wrap items-center gap-x-2 text-sm">
             <span className="sr-only">
               Ocjena {ocjenaTekst} od 5, broj ocjena: {brojOcjena}
@@ -42,6 +44,7 @@ export default function Kartica({ proizvod, clan }: { proizvod: Proizvod; clan: 
               {ocjenaTekst} ({brojOcjena})
             </span>
           </p>
+          )}
 
           {clan ? (
             <div className="mt-2">

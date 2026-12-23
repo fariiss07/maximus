@@ -121,7 +121,7 @@ export default function SlikaProizvoda({ oblik, naziv, slika }: Props) {
           MAXIMUS
         </text>
         {linije.map((linija, i) => (
-          <text key={linija} x={x} y={y + 9 + i * (velicina + 3)} fill="#fff" fontSize={velicina}>
+          <text key={i} x={x} y={y + 9 + i * (velicina + 3)} fill="#fff" fontSize={velicina}>
             {linija}
           </text>
         ))}

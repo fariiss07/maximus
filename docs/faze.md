@@ -7,15 +7,17 @@
   - Urađeno: pitanja i prijave na novosti šalju se vlasniku preko Resenda (`src/lib/poruke.ts`). Treba `RESEND_API_KEY`.
   - Prijave na novosti se ne spremaju u bazu, stižu samo na email.
 - [x] **4.** Katalog proizvoda na `/proizvodi`, s popustom od 5% za članove s važećom članarinom. Kupuje se samo lično u teretani. Čeka potvrdu korisnika.
-- [ ] **5.** Admin panel: članovi, generisanje kodova, poruke, uređivanje proizvoda.
+- [x] **5.** Admin panel na `/admin`: pregled, članovi i produženje, kodovi, proizvodi, poruke. Vidi `docs/baza.md`. Čeka potvrdu korisnika.
+  - Poruke iz kontakt forme se sada čuvaju u bazi, a email je samo obavijest.
 - [ ] **6.** Stranice ~~O teretani~~ (urađeno prije reda, čeka potvrdu), ~~Upoznaj tim~~ (urađeno prije reda, čeka potvrdu), ~~Kontakt, Česta pitanja~~ (urađeno prije reda, čeka potvrdu). Testiranje, README, objava.
 
 ## Otvoreno
-- Produženje članarine novim kodom na postojećem računu. Baza je spremna, forma ne postoji. Prijedlog: uz proširenje profila.
+- Produženje članarine novim kodom na postojećem računu (sam član). Baza je spremna, forma ne postoji. Admin može produžiti u panelu.
+- Na zabranjeno otvaranje `/admin` server odgovara statusom 200 pa preusmjeri ili prikaže "Stranica ne postoji". Podaci se ne šalju.
 - Za paket "8 treninga" prati se samo datum isteka, ne i broj iskorištenih treninga.
 
 ## Privremeno, treba zamijeniti
-- Bez `RESEND_API_KEY` forme ne šalju ništa i to jasno kažu. Pošiljalac je `onboarding@resend.dev`, što radi samo za email Resend računa. Za druge primaoce treba vlastita domena.
+- Bez `RESEND_API_KEY` pitanja se samo čuvaju u panelu, a prijava na novosti ne radi i to jasno kaže. Pošiljalac je `onboarding@resend.dev`, što radi samo za email Resend računa. Za druge primaoce treba vlastita domena.
 - Na `/tim` su osobe izmišljene, a slike privremene. Podaci su u `src/data/tim.ts`. Tekst o WhatsApp zajednici je prijedlog.
 - Link WhatsApp grupe još nije postavljen (`WHATSAPP_GROUP_URL` u `.env.local`, na Vercelu u postavkama). Do tada premium član vidi "Grupa uskoro".
 - Proizvodi, cijene, opisi i ocjene na `/proizvodi` su demo podaci, a slike su nacrtane (`scripts/proizvodi.ts`).
