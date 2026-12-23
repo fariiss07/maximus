@@ -27,5 +27,5 @@
 - Na `/cesta-pitanja` odgovori o načinu plaćanja i o tome šta ponijeti su prijedlog.
 - Tekstovi sekcija, video i slike su prijedlog, korisnik ih može zamijeniti.
 - `/o-teretani` navodi žensku zonu, comfort zonu, piće, grupne i lične treninge. Provjeriti da to odgovara ponudi.
-- Autori većine slika nisu upisani (licenca to ne traži). Video još treba ručno potvrditi.
+- Autori većine slika nisu upisani (licenca to ne traži). Video je potvrđen.
 - Git autor je GitHub noreply adresa (lokalna postavka).

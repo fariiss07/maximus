@@ -16,7 +16,7 @@ Licenca: Pexels (https://www.pexels.com/license/), besplatno korištenje, navođ
 | `src/slike/bucice.jpg` | nije upisan | https://www.pexels.com/photo/4164766/ |
 | `src/slike/trening-bucicom.jpg` | nije upisan | https://www.pexels.com/photo/3838389/ |
 
-Provjereno 23.12.2026: svaka od 10 fotografija odgovara slici s navedenim Pexels brojem, pa za nju vrijedi Pexels licenca. Video nije provjeren na isti način.
+Provjereno 23.12.2026: svaka od 10 fotografija odgovara slici s navedenim Pexels brojem, pa za nju vrijedi Pexels licenca. Video je korisnik provjerio ručno na stranici Pexelsa.
 
 Slike su smanjene, a portreti izrezani na omjer 4:5.
 
