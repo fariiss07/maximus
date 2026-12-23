@@ -4,6 +4,8 @@
 - [x] **2. Članarine i računi.** `/clanarine`, `/prijava`, `/profil`, baza, aktivacijski kodovi. Vidi `docs/baza.md`. Čeka potvrdu korisnika.
   - Član plati na recepciji, dobije kod i njime sam otvori račun. Obične registracije nema.
 - [ ] **3.** Slanje poruka na email, prijava na novosti, zaboravljena lozinka i potvrda emaila.
+  - Urađeno: pitanja i prijave na novosti šalju se vlasniku preko Resenda (`src/lib/poruke.ts`). Treba `RESEND_API_KEY`.
+  - Prijave na novosti se ne spremaju u bazu, stižu samo na email.
 - [ ] **4.** Proizvodi, korpa, narudžbe s plaćanjem pri preuzimanju. Bez kartičnog plaćanja. Popust od 5% za članove s važećom članarinom.
 - [ ] **5.** Admin panel: članovi, generisanje kodova, narudžbe, poruke, uređivanje proizvoda.
 - [ ] **6.** Stranice ~~O teretani~~ (urađeno prije reda, čeka potvrdu), ~~Upoznaj tim~~ (urađeno prije reda, čeka potvrdu), ~~Kontakt, Česta pitanja~~ (urađeno prije reda, čeka potvrdu). Testiranje, README, objava.
@@ -13,7 +15,7 @@
 - Za paket "8 treninga" prati se samo datum isteka, ne i broj iskorištenih treninga.
 
 ## Privremeno, treba zamijeniti
-- Forme (`src/components/ui/Forma.tsx`) ne šalju ništa, samo to jasno kažu. Pravo slanje: faza 3.
+- Bez `RESEND_API_KEY` forme ne šalju ništa i to jasno kažu. Pošiljalac je `onboarding@resend.dev`, što radi samo za email Resend računa. Za druge primaoce treba vlastita domena.
 - Na `/tim` su osobe izmišljene, a slike privremene. Podaci su u `src/data/tim.ts`. Tekst o WhatsApp zajednici je prijedlog.
 - Link WhatsApp grupe još nije postavljen (`WHATSAPP_GROUP_URL` u `.env.local`, na Vercelu u postavkama). Do tada premium član vidi "Grupa uskoro".
 - `/proizvodi` prikazuje "Uskoro" (faza 4).

@@ -9,18 +9,24 @@ type Props = {
   dugme: string;
   cilj: string;
   drugo?: { naziv: string; href: string }; // drugo, manje istaknuto dugme
-  polozaj?: string; // Tailwind klase za izrez slike, npr. da lica ostanu vidljiva na mobitelu
+  citavaNaTelefonu?: boolean; // na telefonu je slika cijela iznad teksta, umjesto izrezane iza njega
   children: React.ReactNode;
 };
 
-export default function UvodStranice({ slika, naslov, dugme, cilj, drugo, polozaj = "", children }: Props) {
+export default function UvodStranice({ slika, naslov, dugme, cilj, drugo, citavaNaTelefonu, children }: Props) {
   return (
-    <section className="relative isolate flex min-h-svh items-center justify-center overflow-hidden">
+    <section
+      className={`relative isolate flex min-h-svh items-center justify-center overflow-hidden ${
+        citavaNaTelefonu ? "flex-col justify-start pt-20 md:flex-row md:justify-center md:pt-0" : ""
+      }`}
+    >
       {/* Slika je samo ukras, zato je alt prazan. "preload" je učitava odmah. */}
-      <Image src={slika} alt="" fill preload placeholder="blur" sizes="100vw" className={`-z-10 object-cover ${polozaj}`} />
-      <div className="absolute inset-0 -z-10 bg-crna/70" />
+      <div className={citavaNaTelefonu ? "relative aspect-[3/2] w-full md:absolute md:inset-0 md:-z-10 md:aspect-auto" : "absolute inset-0 -z-10"}>
+        <Image src={slika} alt="" fill preload placeholder="blur" sizes="100vw" className="object-cover" />
+        <div className={`absolute inset-0 bg-crna/70 ${citavaNaTelefonu ? "hidden md:block" : ""}`} />
+      </div>
 
-      <div className="mx-auto max-w-4xl px-5 pb-16 pt-28 text-center md:px-8">
+      <div className={`mx-auto max-w-4xl px-5 pb-16 text-center md:px-8 ${citavaNaTelefonu ? "pt-8 md:pt-28" : "pt-28"}`}>
         <h1 className="naslov text-[clamp(3rem,10vw,7rem)]">{naslov}</h1>
         <p className="mx-auto mb-9 mt-5 max-w-2xl text-lg md:text-xl">{children}</p>
         <div className="flex flex-wrap justify-center gap-4">

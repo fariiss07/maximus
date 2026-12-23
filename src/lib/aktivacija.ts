@@ -1,14 +1,15 @@
 "use server"; // funkcije iz ovog fajla se izvršavaju samo na serveru
 
 import { hashPassword } from "better-auth/crypto";
-import { and, eq, lt, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { ikonice } from "@/data/teretana";
 import { db } from "@/db";
-import { account, aktivacijskiKod, clanarina, pokusajAktivacije, user } from "@/db/shema";
+import { account, aktivacijskiKod, clanarina, user } from "@/db/shema";
 import { auth, LOZINKA_NAJMANJE, LOZINKA_NAJVISE } from "./auth";
 import { srediKod } from "./kodovi";
+import { ipAdresa, ponistiPokusaje, smijePokusati } from "./ogranicenje";
 
 const NAJVISE_POKUSAJA = 10;
 
@@ -54,8 +55,8 @@ export async function aktivirajRacun(_: StanjeAktivacije, podaci: FormData): Pro
 
   try {
     // 2. Ograničenje pokušaja. Izvan je transakcije, pa se i neuspješan pokušaj broji.
-    const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "nepoznata";
-    if (!(await smijePokusati(ip)))
+    const ip = await ipAdresa();
+    if (!(await smijePokusati(ip, NAJVISE_POKUSAJA)))
       return { greske, uneseno, poruka: "Previše pokušaja. Sačekaj 15 minuta pa pokušaj ponovo." };
 
     // 3. Kod, korisnik, lozinka i članarina: upiše se sve ili ništa.
@@ -92,7 +93,7 @@ export async function aktivirajRacun(_: StanjeAktivacije, podaci: FormData): Pro
         kodId: iskoristen.id,
       });
     });
-    await db.delete(pokusajAktivacije).where(eq(pokusajAktivacije.ip, ip));
+    await ponistiPokusaje(ip);
   } catch (greska) {
     if (greska instanceof GreskaPolja) return { greske: { [greska.polje]: greska.message }, uneseno };
     console.error("Aktivacija nije uspjela:", greska instanceof Error ? greska.cause ?? greska.message : greska);
@@ -107,14 +108,4 @@ export async function aktivirajRacun(_: StanjeAktivacije, podaci: FormData): Pro
     cilj = "/prijava";
   }
   redirect(cilj);
-}
-
-async function smijePokusati(ip: string) {
-  await db.delete(pokusajAktivacije).where(lt(pokusajAktivacije.prvi, sql`now() - interval '15 minutes'`));
-  const [{ broj }] = await db
-    .insert(pokusajAktivacije)
-    .values({ ip, broj: 1 })
-    .onConflictDoUpdate({ target: pokusajAktivacije.ip, set: { broj: sql`${pokusajAktivacije.broj} + 1` } })
-    .returning({ broj: pokusajAktivacije.broj });
-  return broj <= NAJVISE_POKUSAJA;
 }

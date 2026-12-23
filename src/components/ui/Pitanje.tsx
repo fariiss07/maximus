@@ -2,6 +2,7 @@ import Link from "next/link";
 import Dugme from "@/components/ui/Dugme";
 import Forma from "@/components/ui/Forma";
 import Polje from "@/components/ui/Polje";
+import { posaljiPitanje } from "@/lib/poruke";
 
 // Sekcija "Imaš pitanje?" s formom. Stoji na početnoj i na /kontakt.
 // "svijetla" daje bež pozadinu i tamni tekst (klasa .svijetla u globals.css).
@@ -22,7 +23,7 @@ export default function Pitanje({ id, svijetla }: { id: string; svijetla?: boole
             ili nam pošalji poruku.
           </p>
         </div>
-        <Forma className="space-y-5">
+        <Forma akcija={posaljiPitanje} className="space-y-5">
           <Polje naziv="Ime" ime="ime" autoComplete="name" />
           <div className="grid gap-5 sm:grid-cols-2">
             <Polje naziv="Email" ime="email" tip="email" autoComplete="email" />

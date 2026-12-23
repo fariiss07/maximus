@@ -17,7 +17,7 @@ export default function Tim() {
         naslov="Upoznaj tim"
         dugme="Upoznaj nas"
         cilj="ljudi"
-        polozaj="object-[28%] md:object-center"
+        citavaNaTelefonu
         drugo={{ naziv: "Istraži teretanu", href: "/o-teretani" }}
       >
         Upoznaj ljude koji stoje iza Maximusa. Naš tim živi za fitnes, posvećen je tvojim ciljevima i uvijek je

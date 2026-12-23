@@ -5,6 +5,7 @@ import Logo from "@/components/ui/Logo";
 import Polje from "@/components/ui/Polje";
 import PocetnaLink from "@/components/ui/PocetnaLink";
 import { kontakt, meni, radnoVrijeme } from "@/data/teretana";
+import { prijaviNaNovosti } from "@/lib/poruke";
 
 const linkStil = "inline-block py-1 hover:text-zlatna";
 
@@ -59,7 +60,7 @@ export default function Podnozje() {
         <div>
           <h2 className="naslov mb-4 text-xl">Novosti</h2>
           <p className="mb-4 text-siva">Prijavi se i prvi saznaj za novosti iz teretane.</p>
-          <Forma className="space-y-4">
+          <Forma akcija={prijaviNaNovosti} className="space-y-4">
             <Polje naziv="Email" ime="email" tip="email" autoComplete="email" />
             <Dugme>Prijavi se</Dugme>
           </Forma>

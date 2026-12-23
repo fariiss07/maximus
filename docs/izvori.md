@@ -8,11 +8,11 @@ Licenca: Pexels (https://www.pexels.com/license/), besplatno korištenje, navođ
 | `src/slike/kardio-zona.jpg` | Adrinil Dennis | https://www.pexels.com/photo/modern-gym-interior-with-row-of-treadmills-39142316/ |
 | `src/slike/teretana-trake.jpg` | nije provjeren | https://www.pexels.com/photo/1954524/ |
 | `src/slike/sipka-s-tegovima.jpg` | nije provjeren | https://www.pexels.com/photo/1552252/ |
-| `src/slike/ekipa.jpg` | nije provjeren | https://www.pexels.com/photo/6740291/ |
-| `src/slike/razgovor.jpg` | nije provjeren | https://www.pexels.com/photo/6740301/ |
+| `src/slike/ekipa.jpg` | nije provjeren | https://www.pexels.com/photo/6339488/ |
+| `src/slike/razgovor.jpg` | nije provjeren | https://www.pexels.com/photo/6339492/ |
 | `src/slike/tim/neila.jpg` | nije provjeren | https://www.pexels.com/photo/1181686/ |
-| `src/slike/tim/nedim.jpg` | nije provjeren | https://www.pexels.com/photo/6550839/ |
-| `src/slike/tim/emrah.jpg` | nije provjeren | https://www.pexels.com/photo/20344562/ |
+| `src/slike/tim/nedim.jpg` | nije provjeren | https://www.pexels.com/photo/3912953/ |
+| `src/slike/tim/emrah.jpg` | nije provjeren | https://www.pexels.com/photo/220453/ |
 | `src/slike/bucice.jpg` | nije provjeren | https://www.pexels.com/photo/4164766/ |
 | `src/slike/trening-bucicom.jpg` | nije provjeren | https://www.pexels.com/photo/3838389/ |
 
