@@ -26,7 +26,7 @@ export default function Uvod() {
         <p className="mb-8 mt-5 max-w-xl text-lg md:text-xl">
           Ozbiljna oprema, dobra atmosfera i trening u tvom ritmu. Tvoje je samo da dođeš.
         </p>
-        <Dugme href="/#clanarine">Učlani se</Dugme>
+        <Dugme href="/clanarine">Učlani se</Dugme>
       </div>
     </section>
   );

@@ -5,14 +5,20 @@ import { useRef } from "react";
 import DrustveneIkone from "@/components/ui/DrustveneIkone";
 import PocetnaLink from "@/components/ui/PocetnaLink";
 import { meni } from "@/data/teretana";
-
-const stavkaStil = "naslov block py-3 text-3xl transition-colors hover:text-zlatna";
+import { stavkaStil } from "./stilovi";
 
 // <dialog> je ugrađeni HTML prozor: sam rješava tipku Esc i drži tastaturu unutar menija.
 // Animacija ulaska i izlaska je u globals.css (.meni).
-export default function Meni() {
+// "prijava" je dodatna stavka koju zaglavlje pošalje samo kad niko nije prijavljen.
+export default function Meni({ prijava }: { prijava: React.ReactNode }) {
   const prozor = useRef<HTMLDialogElement>(null);
   const zatvori = () => prozor.current?.close();
+
+  // Klik pored menija je klik na sam <dialog>. Zatvara ga i klik na bilo koji link u njemu.
+  function naKlik(dogadjaj: React.MouseEvent<HTMLDialogElement>) {
+    const cilj = dogadjaj.target as Element;
+    if (cilj === dogadjaj.currentTarget || cilj.closest("a")) zatvori();
+  }
 
   return (
     <>
@@ -21,7 +27,7 @@ export default function Meni() {
         aria-label="Otvori meni"
         aria-haspopup="dialog"
         onClick={() => prozor.current?.showModal()}
-        className="flex size-12 cursor-pointer flex-col items-center justify-center gap-2"
+        className="-mr-2 flex size-12 cursor-pointer flex-col items-center justify-center gap-2"
       >
         <span className="h-0.5 w-8 bg-white" />
         <span className="h-0.5 w-8 bg-white" />
@@ -31,8 +37,7 @@ export default function Meni() {
       <dialog
         ref={prozor}
         aria-label="Meni"
-        // Klik na sam <dialog>, a ne na sadržaj u njemu, znači klik pored menija.
-        onClick={(dogadjaj) => dogadjaj.target === dogadjaj.currentTarget && zatvori()}
+        onClick={naKlik}
         className="meni fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-full max-w-md bg-ugalj text-white"
       >
         <div className="flex min-h-full flex-col px-8 pb-10 pt-4">
@@ -51,16 +56,17 @@ export default function Meni() {
               {meni.map((stavka) => (
                 <li key={stavka.naziv} className="border-b border-linija">
                   {stavka.href === "/" ? (
-                    <PocetnaLink onKlik={zatvori} className={stavkaStil}>
+                    <PocetnaLink className={stavkaStil}>
                       {stavka.naziv}
                     </PocetnaLink>
                   ) : (
-                    <Link href={stavka.href} onClick={zatvori} className={stavkaStil}>
+                    <Link href={stavka.href} className={stavkaStil}>
                       {stavka.naziv}
                     </Link>
                   )}
                 </li>
               ))}
+              {prijava}
             </ul>
           </nav>
           <div className="mt-auto">

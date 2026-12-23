@@ -8,6 +8,7 @@
   --color-zlatna: #bd9b5a;
   --color-zlatna-svijetla: #d6b673;
   --color-siva: #b8b4ab;
+  --color-greska: #ff8a7a;
 }
 
 @theme inline {
@@ -73,6 +74,29 @@ html:has(dialog[open]) {
   }
   .meni[open]::backdrop {
     background: rgb(0 0 0 / 0);
+  }
+}
+
+/* Kartice na /clanarine se blago pomjeraju dok se skrola. Srednja ide suprotno od ostalih.
+   Preglednik koji ovo ne podržava prikazuje mirne kartice. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lebdi article {
+      --pomak: 10px;
+      animation: lebdi linear both;
+      animation-timeline: view();
+    }
+    .lebdi article:nth-child(2) {
+      --pomak: -10px;
+    }
+  }
+}
+@keyframes lebdi {
+  from {
+    transform: translateY(var(--pomak));
+  }
+  to {
+    transform: translateY(calc(var(--pomak) * -1));
   }
 }
 

@@ -1,10 +1,16 @@
 import Tabovi from "./Tabovi";
 
-export default function UclaniSe() {
+// Ista sekcija stoji na početnoj i na vrhu stranice /clanarine.
+// "vrhStranice" pravi glavni naslov (h1) i ostavlja mjesto za zaglavlje. "children" ide ispod kartica.
+type Props = { vrhStranice?: boolean; children?: React.ReactNode };
+
+export default function UclaniSe({ vrhStranice, children }: Props) {
+  const Naslov = vrhStranice ? "h1" : "h2";
+
   return (
     <section id="clanarine" className="bg-ugalj">
-      <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 lg:py-32">
-        <h2 className="naslov text-5xl md:text-7xl">Učlani se</h2>
+      <div className={`mx-auto max-w-7xl px-5 pb-20 md:px-8 lg:pb-32 ${vrhStranice ? "pt-32 lg:pt-40" : "pt-20 lg:pt-32"}`}>
+        <Naslov className="naslov text-5xl md:text-7xl">Učlani se</Naslov>
         <p className="mb-10 mt-5 max-w-xl text-lg text-siva">
           Treniraš redovno ili samo ponekad? Izaberi mjesečnu članarinu ili plati samo treninge koji ti trebaju.
         </p>
@@ -19,6 +25,7 @@ export default function UclaniSe() {
             </li>
           ))}
         </ul>
+        {children}
       </div>
     </section>
   );

@@ -1,20 +1,52 @@
-import Dugme from "@/components/ui/Dugme";
+import Link from "next/link";
+import { Suspense } from "react";
+import KorisnikMeni from "@/components/racun/KorisnikMeni";
 import Logo from "@/components/ui/Logo";
 import PocetnaLink from "@/components/ui/PocetnaLink";
+import { dajKorisnika } from "@/lib/korisnik";
 import Meni from "./Meni";
+import { stavkaStil } from "./stilovi";
+import UclaniSeDugme from "./UclaniSeDugme";
 
+// Dijelovi u <Suspense> zavise od prijave i stižu malo kasnije. Ostatak zaglavlja se vidi odmah.
 export default function Zaglavlje() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-crna/85 backdrop-blur-sm">
       <div className="flex h-20 items-center justify-between px-4 md:px-8">
         <PocetnaLink aria-label="Maximus, početna">
-          <Logo className="h-12 w-auto md:h-14" />
+          <Logo className="h-10 w-auto sm:h-12 md:h-14" />
         </PocetnaLink>
-        <div className="flex items-center gap-1 md:gap-6">
-          <Dugme href="/#clanarine" malo>Učlani se</Dugme>
-          <Meni />
+        <div className="flex items-center sm:gap-2 md:gap-6">
+          <UclaniSeDugme />
+          <Suspense>
+            <Korisnik />
+          </Suspense>
+          <Meni
+            prijava={
+              <Suspense>
+                <PrijavaStavka />
+              </Suspense>
+            }
+          />
         </div>
       </div>
     </header>
+  );
+}
+
+async function Korisnik() {
+  const korisnik = await dajKorisnika();
+  if (!korisnik) return null;
+  return <KorisnikMeni ime={korisnik.name.split(" ")[0]} ikonica={korisnik.ikonica} />;
+}
+
+async function PrijavaStavka() {
+  if (await dajKorisnika()) return null;
+  return (
+    <li className="border-b border-linija">
+      <Link href="/prijava" className={stavkaStil}>
+        Prijava
+      </Link>
+    </li>
   );
 }
