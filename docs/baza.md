@@ -18,6 +18,7 @@ Kodovi su samo u bazi. Ne upisuj ih u git, dokumentaciju ni kod.
 - `clanarina`: korisnik, paket, početak, istek i kod (prazan kad je produži admin). Jedan korisnik može imati više članarina.
 - `proizvod`: katalog. `cijena` je cijeli broj feninga (5500 = 55,00 KM), `ocjena` je u desetinama (47 = 4,7). Ocjene su demo podaci; proizvod iz panela nema ocjenu (0). `sakriven` ga skida iz kataloga.
 - `poruka`: poruke iz kontakt forme, s oznakom je li pročitana.
+- `novosti`: emailovi prijavljeni na novosti. Vide se samo u bazi.
 - `pokusaj_aktivacije`: broj pokušaja po IP adresi. Red se briše nakon 15 minuta ili uspješne aktivacije.
 
 Oznake paketa i ikonica dolaze iz `src/data/teretana.ts`.
@@ -44,7 +45,7 @@ Prijavljenog korisnika na serveru daje `dajKorisnika()` iz `src/lib/korisnik.ts`
 
 ## Brisanje podataka na zahtjev
 Stranica `/privatnost` obećava brisanje. U panelu toga nema, pa se radi u Neonu (SQL Editor), nakon provjere da zahtjev stvarno dolazi od vlasnika emaila:
-`delete from "user" where email = '...';` (briše i lozinku, sesije i članarine) i `delete from poruka where email = '...';`
+`delete from "user" where email = '...';` (briše i lozinku, sesije i članarine) , `delete from poruka where email = '...';` i `delete from novosti where email = '...';`
 
 ## Popust od 5%
 Procenat, računanje (zaokruženo na najbliži fening) i format cijene su u `src/lib/cijene.ts`. Uslov je `dajClanarinu(korisnikId).vazi`, bilo koji paket, i provjerava se na serveru.

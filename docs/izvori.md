@@ -6,15 +6,17 @@ Licenca: Pexels (https://www.pexels.com/license/), besplatno korištenje, navođ
 | --- | --- | --- |
 | `public/video/uvod.mp4` | Dishant Babariya | https://www.pexels.com/video/modern-gym-interior-with-fitness-equipment-37536686/ |
 | `src/slike/kardio-zona.jpg` | Adrinil Dennis | https://www.pexels.com/photo/modern-gym-interior-with-row-of-treadmills-39142316/ |
-| `src/slike/teretana-trake.jpg` | nije provjeren | https://www.pexels.com/photo/1954524/ |
-| `src/slike/sipka-s-tegovima.jpg` | nije provjeren | https://www.pexels.com/photo/1552252/ |
-| `src/slike/ekipa.jpg` | nije provjeren | https://www.pexels.com/photo/6339488/ |
-| `src/slike/razgovor.jpg` | nije provjeren | https://www.pexels.com/photo/6339492/ |
-| `src/slike/tim/neila.jpg` | nije provjeren | https://www.pexels.com/photo/1181686/ |
-| `src/slike/tim/nedim.jpg` | nije provjeren | https://www.pexels.com/photo/3912953/ |
-| `src/slike/tim/emrah.jpg` | nije provjeren | https://www.pexels.com/photo/220453/ |
-| `src/slike/bucice.jpg` | nije provjeren | https://www.pexels.com/photo/4164766/ |
-| `src/slike/trening-bucicom.jpg` | nije provjeren | https://www.pexels.com/photo/3838389/ |
+| `src/slike/teretana-trake.jpg` | nije upisan | https://www.pexels.com/photo/1954524/ |
+| `src/slike/sipka-s-tegovima.jpg` | nije upisan | https://www.pexels.com/photo/1552252/ |
+| `src/slike/ekipa.jpg` | nije upisan | https://www.pexels.com/photo/6339488/ |
+| `src/slike/razgovor.jpg` | nije upisan | https://www.pexels.com/photo/6339492/ |
+| `src/slike/tim/neila.jpg` | nije upisan | https://www.pexels.com/photo/1181686/ |
+| `src/slike/tim/nedim.jpg` | nije upisan | https://www.pexels.com/photo/3912953/ |
+| `src/slike/tim/emrah.jpg` | nije upisan | https://www.pexels.com/photo/220453/ |
+| `src/slike/bucice.jpg` | nije upisan | https://www.pexels.com/photo/4164766/ |
+| `src/slike/trening-bucicom.jpg` | nije upisan | https://www.pexels.com/photo/3838389/ |
+
+Provjereno 23.12.2026: svaka od 10 fotografija odgovara slici s navedenim Pexels brojem, pa za nju vrijedi Pexels licenca. Video nije provjeren na isti način.
 
 Slike su smanjene, a portreti izrezani na omjer 4:5.
 

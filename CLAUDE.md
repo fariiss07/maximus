@@ -1,6 +1,6 @@
 # Maximus
 
-Web stranica izmišljene teretane "Maximus" u Sarajevu. Portfolio projekat za prijavu na posao.
+Web stranica izmišljene teretane "Maximus" u Sarajevu. Portfolio projekat.
 Radi se u fazama, jedna po jedna. Nakon svake faze čeka se potvrda korisnika.
 
 ## Tehnologije

@@ -18,7 +18,7 @@ const dijelovi = [
   },
   {
     naslov: "Prijava na novosti",
-    tekst: "Email adresu, koja se ne upisuje u bazu nego stiže vlasniku na email.",
+    tekst: "Samo email adresu i datum prijave.",
   },
   {
     naslov: "Sigurnost",
@@ -47,7 +47,7 @@ export default function Privatnost() {
       <div className="mt-10">
         <h2 className="naslov text-2xl">Brisanje podataka</h2>
         <p className="mt-3 leading-relaxed text-siva">
-          Možeš tražiti da obrišemo tvoj račun i poruke. Pošalji zahtjev kroz{" "}
+          Možeš tražiti da obrišemo tvoj račun, poruke i prijavu na novosti. Pošalji zahtjev kroz{" "}
           <Link href="/kontakt#pitanje" className="text-zlatna underline underline-offset-4 hover:text-white">
             kontakt formu
           </Link>{" "}

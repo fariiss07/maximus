@@ -1,7 +1,7 @@
 "use server"; // funkcije iz ovog fajla se izvršavaju samo na serveru
 
 import { db } from "@/db";
-import { poruka as tabelaPoruka } from "@/db/shema";
+import { novosti, poruka as tabelaPoruka } from "@/db/shema";
 import { emailUkljucen, posaljiVlasniku } from "./email";
 import { ipAdresa, smijePokusati } from "./ogranicenje";
 
@@ -50,23 +50,16 @@ export async function posaljiPitanje(podaci: FormData): Promise<StanjeSlanja> {
 }
 
 export async function prijaviNaNovosti(podaci: FormData): Promise<StanjeSlanja> {
-  const email = tekst(podaci, "email");
+  const email = tekst(podaci, "email").toLowerCase();
   if (!ispravanEmail(email)) return neuspjeh("Upiši ispravan email, npr. ime@example.com.");
 
-  return posalji(
-    { naslov: "Maximus: nova prijava na novosti", tekst: `Na novosti se prijavio: ${email}`, odgovorNa: email },
-    "Hvala, prijava je zaprimljena.",
-  );
-}
-
-async function posalji(poruka: Parameters<typeof posaljiVlasniku>[0], hvala: string): Promise<StanjeSlanja> {
-  if (!emailUkljucen()) return neuspjeh("Slanje još nije uključeno, pa podaci nisu poslani.");
   try {
     if (!(await smijeSlati())) return previse;
-    await posaljiVlasniku(poruka);
-    return { uspjeh: true, poruka: hvala };
+    // Već prijavljen email se preskače, a odgovor je isti, da niko ne može provjeriti tuđu prijavu.
+    await db.insert(novosti).values({ email }).onConflictDoNothing();
   } catch (greska) {
-    console.error("Slanje poruke nije uspjelo:", greska instanceof Error ? greska.message : greska);
-    return neuspjeh("Slanje nije uspjelo. Pokušaj ponovo malo kasnije ili nas nazovi.");
+    console.error("Prijava na novosti nije uspjela:", greska instanceof Error ? greska.cause ?? greska.message : greska);
+    return neuspjeh("Prijava nije uspjela. Pokušaj ponovo malo kasnije.");
   }
+  return { uspjeh: true, poruka: "Hvala na prijavi!" };
 }

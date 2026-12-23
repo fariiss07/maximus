@@ -143,6 +143,12 @@ export const pokusajAktivacije = pgTable("pokusaj_aktivacije", {
   prvi: vrijeme("prvi").notNull().defaultNow(),
 });
 
+// Prijave na novosti. "unique": isti email se upiše samo jednom.
+export const novosti = pgTable("novosti", {
+  email: text("email").primaryKey(),
+  prijavljen: vrijeme("prijavljen").notNull().defaultNow(),
+});
+
 // Poruke iz kontakt forme.
 export const poruka = pgTable("poruka", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
