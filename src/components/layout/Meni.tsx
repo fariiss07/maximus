@@ -27,11 +27,11 @@ export default function Meni({ prijava }: { prijava: React.ReactNode }) {
         aria-label="Otvori meni"
         aria-haspopup="dialog"
         onClick={() => prozor.current?.showModal()}
-        className="-mr-2 flex size-12 cursor-pointer flex-col items-center justify-center gap-2"
+        className="-mr-1 flex size-10 cursor-pointer flex-col items-center justify-center gap-1.5 md:size-12 md:gap-2"
       >
-        <span className="h-0.5 w-8 bg-white" />
-        <span className="h-0.5 w-8 bg-white" />
-        <span className="h-0.5 w-8 bg-white" />
+        <span className="h-0.5 w-7 bg-white md:w-8" />
+        <span className="h-0.5 w-7 bg-white md:w-8" />
+        <span className="h-0.5 w-7 bg-white md:w-8" />
       </button>
 
       <dialog

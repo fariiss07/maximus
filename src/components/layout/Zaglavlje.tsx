@@ -14,9 +14,9 @@ export default function Zaglavlje() {
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-crna/85 backdrop-blur-sm">
       <div className="flex h-20 items-center justify-between px-4 md:px-8">
         <PocetnaLink aria-label="Maximus, početna">
-          <Logo className="h-10 w-auto sm:h-12 md:h-14" />
+          <Logo className="h-8 w-auto min-[360px]:h-10 sm:h-12 md:h-14" />
         </PocetnaLink>
-        <div className="flex items-center sm:gap-2 md:gap-6">
+        <div className="flex items-center gap-2 min-[360px]:gap-3 min-[375px]:gap-4 md:gap-6">
           <UclaniSeDugme />
           <Suspense>
             <Korisnik />

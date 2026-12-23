@@ -15,8 +15,9 @@ export default function KorisnikMeni({ ime, ikonica }: { ime: string; ikonica: V
   const router = useRouter();
 
   async function odjaviSe() {
+    const { error } = await authKlijent.signOut();
+    if (error) return alert("Odjava nije uspjela. Pokušaj ponovo.");
     meni.current?.hidePopover();
-    await authKlijent.signOut();
     router.push("/");
     router.refresh(); // server ponovo iscrta zaglavlje, sad bez imena
   }
@@ -27,11 +28,11 @@ export default function KorisnikMeni({ ime, ikonica }: { ime: string; ikonica: V
       <button
         type="button"
         popoverTarget="korisnik-meni"
-        className="flex min-h-12 cursor-pointer flex-col items-center justify-center px-1 hover:text-zlatna md:flex-row md:gap-3"
+        className="flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 hover:text-zlatna md:flex-row md:gap-3"
       >
         <Ikonica vrsta={ikonica} className="size-7 shrink-0 md:size-9" />
         <span className="sr-only">Moj račun: </span>
-        <span className="max-w-14 truncate text-xs font-semibold md:max-w-40 md:text-base">{ime}</span>
+        <span className="max-w-12 truncate min-[360px]:max-w-14 text-xs font-semibold md:max-w-40 md:text-base">{ime}</span>
       </button>
       <div
         ref={meni}

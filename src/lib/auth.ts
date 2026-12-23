@@ -12,6 +12,8 @@ export const LOZINKA_NAJVISE = 128;
 // Tajni ključ i adresu sam čita iz BETTER_AUTH_SECRET i BETTER_AUTH_URL.
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema: shema }),
+  // Samo u razvoju: dozvoli i adrese iz kućne mreže (npr. mobitel na http://192.168.1.13:3000).
+  trustedOrigins: process.env.NODE_ENV === "development" ? ["http://192.168.*.*:3000"] : [],
   emailAndPassword: {
     enabled: true,
     disableSignUp: true, // račun se pravi samo kodom, u src/lib/aktivacija.ts
